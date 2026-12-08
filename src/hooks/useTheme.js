@@ -1,19 +1,23 @@
 import { useState, useEffect, useCallback } from 'react';
 
-const THEME_KEY = 'kamwale-theme';
+const THEME_KEY = 'dk-theme';
 
 export default function useTheme() {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'light';
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved) return saved;
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return prefersDark ? 'dark' : 'light';
+    if (typeof window === 'undefined') return 'dark';
+    // Dark is the designed default; light is opt-in via the toggle.
+    return localStorage.getItem(THEME_KEY) || 'dark';
   });
 
   useEffect(() => {
     document.body.setAttribute('data-theme', theme);
     localStorage.setItem(THEME_KEY, theme);
+
+    const favicon = document.getElementById('portfolio-favicon');
+    if (favicon) {
+      const tone = theme === 'light' ? 'black' : 'white';
+      favicon.href = import.meta.env.BASE_URL + 'brand/logo-' + tone + '.png';
+    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
