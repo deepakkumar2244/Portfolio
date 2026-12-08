@@ -1,0 +1,54 @@
+
+/* Keep the original particle silhouettes in lanes beside the copy. */
+.story-section.particle-scene {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  width: min(100%, 1500px);
+  margin-inline: auto;
+  padding-block: clamp(84px, 10vh, 136px) clamp(48px, 10vh, 110px);
+}
+.story-section.particle-scene--ribbon { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+.particle-scene__copy { width: min(100%, 470px); }
+.particle-scene--ribbon .particle-scene__copy { justify-self: end; }
+.particle-scene__visual { min-width: 0; width: 100%; height: clamp(300px, 64vh, 580px); pointer-events: none; }
+.particle-scene--ribbon .particle-scene__visual { height: clamp(220px, 41vh, 365px); }
+.story-center .particle-reach { width: min(88vw, 79svh, 740px); aspect-ratio: 1; position: relative; }
+.story-center .curved-text { width: 100%; height: 100%; animation: none; display: block; }
+.story-center .curved-text text { font-size: 13px; letter-spacing: .045em; }
+.particle-scene .story-text { max-width: 43ch; }
+.particle-reach-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.story-contact .story-mail { overflow-wrap: anywhere; }
+
+/* Native horizontal gallery keeps the original project previews without trapping vertical scroll. */
+.story-work { --card-span: min(76vw, 610px); z-index: 1; padding: clamp(72px, 9vw, 128px) var(--pad); }
+.story-work-head, .story-work-track, .story-work-all { width: min(100%, 1176px); margin-inline: auto; }
+.story .story-work-head { position: static; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.story-work-head h2 { font-size: clamp(1.9rem, 4vw, 3.3rem); letter-spacing: -.045em; }
+.story-work-controls { display: flex; gap: 12px; align-items: center; }
+.story-work-controls button { color: var(--text); border: 1px solid var(--glass-border); width: 38px; height: 38px; border-radius: 6px; }
+.story-work-controls button:disabled { opacity: .35; cursor: default; }
+.story .story-work-track { position: relative; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; padding: 23px 0 16px; gap: clamp(18px, 4vw, 60px); will-change: auto; }
+.story .story-work-track { scrollbar-width: none; }
+.story .story-work-track::-webkit-scrollbar { display: none; }
+.story .story-work-track::after { content: ""; flex: 0 0 max(0px, calc(100% - var(--card-span) - clamp(18px, 4vw, 60px))); }
+.story-work .story-card { width: var(--card-span); scroll-snap-align: start; }
+.story-work .story-card:hover .story-card-frame { transform: none; }
+.story-work-all { display: block; margin-top: 21px; color: var(--accent); font-size: .92rem; }
+@media (max-width: 760px) {
+  .story-section.particle-scene, .story-section.particle-scene--ribbon {
+    min-height: min(100svh, 810px);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 16px;
+    padding-block: 92px 48px;
+  }
+  .particle-scene__visual, .particle-scene--ribbon .particle-scene__visual {
+    height: clamp(175px, 36vh, 325px);
+  }
+  .particle-scene--ribbon .particle-scene__copy { grid-row: 1; justify-self: start; }
+  .story-center .curved-text text { font-size: 16px; }
+  .story-work { --card-span: min(76vw, 410px); }
+  .story .story-work-track { gap: 16px; }
+}
