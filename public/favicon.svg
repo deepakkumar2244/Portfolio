@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    .bowl { fill: #1b1b1f; }
+    @media (prefers-color-scheme: dark) { .bowl { fill: #f4f4f5; } }
+  </style>
+  <path d="M10 13a4 4 0 0 1 8 0v22a4 4 0 0 1-8 0Z" fill="#22d3ee"/>
+  <path class="bowl" d="M22 9h2c8.3 0 15 6.7 15 15s-6.7 15-15 15h-2v-7h2c4.4 0 8-3.6 8-8s-3.6-8-8-8h-2Z"/>
+</svg>

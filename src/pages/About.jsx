@@ -1,168 +1,140 @@
 import { Link } from 'react-router-dom';
-import useRevealAnimation from '../hooks/useRevealAnimation';
+import Icon from '../components/Icon';
+import Logo from '../components/Logo';
+import CtaBanner from '../components/CtaBanner';
+import SkillsGrid from '../components/SkillsGrid';
 import Counter from '../components/Counter';
+import { SOCIALS } from '../data/profile';
 
-const JOURNEY_STATS = [
-  { count: 25, suffix: '+', label: 'Projects Delivered' },
-  { count: 20, suffix: '+', label: 'Satisfied Clients' },
-  { count: 3, suffix: ' Yrs', label: 'Industry Experience' },
-  { count: 5, suffix: '', label: 'Core Offerings' },
+const FACTS = [
+  { k: 'Role', v: 'Full Stack & Blockchain Developer' },
+  { k: 'Company', v: 'Kriti Digital Solutions' },
+  { k: 'Based in', v: 'Agra, India (IST)' },
+  { k: 'Domains', v: 'FinTech · OTT · Commerce · PropTech' },
 ];
 
-const VALUES = [
-  { icon: 'target', title: 'Purposeful Work', desc: 'I do not build for the sake of building. Every feature and design decision has a clear reason tied to your goals.' },
-  { icon: 'users', title: 'Client Partnership', desc: 'I treat every client as a long-term partner, not a one-time transaction.' },
-  { icon: 'cpu', title: 'Technical Excellence', desc: 'I keep my skills sharp, use modern tools, and maintain high engineering standards on every project.' },
-  { icon: 'lightbulb', title: 'Honest Simplicity', desc: 'Clear pricing, clear timelines, and clear communication. I believe simplicity builds more trust than complexity.' },
-  { icon: 'trending-up', title: 'Results-Focused', desc: 'Beautiful design is incomplete without results. I measure success by the impact created for your business.' },
-  { icon: 'refresh-cw', title: 'Continuous Improvement', desc: 'I never stop learning, iterating, and improving to bring better execution to every new project.' },
+const EXPERIENCE = [
+  {
+    when: 'Now',
+    role: 'Full Stack & Blockchain Developer',
+    org: 'Kriti Digital Solutions',
+    desc: 'Own the architecture and delivery of client platforms end to end: smart contracts, Node.js backends, React web apps, admin panels and AWS deployments.',
+    points: [
+      'Built HorizonCapWorld: USDT investment platform with per-user forwarder contracts and an on-chain payout pool',
+      'Delivered OTT backends (MirchiOTT, Roccoplay, PlayOn, CatchAndWatch) for apps with 1.8L+ combined installs',
+      'Shipped Samagran (multi-vendor commerce + Pandit booking) and GharMB (real estate) with dedicated apps and admin panels',
+    ],
+  },
+  {
+    when: 'Before',
+    role: 'Independent Full Stack Developer',
+    org: 'Freelance',
+    desc: 'Built websites, admin panels and app backends for startups and small businesses across real estate, travel, energy and fintech.',
+    points: [
+      'Real estate portals and apps (MetroBrix, Tocken)',
+      'Business websites (EcoSun Energy, RideWaves)',
+      'Real-time features with Socket.IO, including chat and matching',
+    ],
+  },
 ];
 
-const SKILL_GROUPS = [
-  { icon: 'code', title: 'Programming', tags: ['JavaScript', 'TypeScript', 'Python', 'HTML', 'CSS'] },
-  { icon: 'layout', title: 'Frontend', tags: ['React.js', 'Tailwind CSS', 'Redux', 'REST API', 'Responsive Design'] },
-  { icon: 'database', title: 'Backend', tags: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Socket.IO', 'JWT', 'REST APIs'] },
-  { icon: 'server', title: 'DevOps & Cloud', tags: ['Linux', 'AWS', 'Docker', 'Nginx', 'PM2', 'Git', 'GitHub', 'Cloudflare', 'Firebase', 'MongoDB Atlas'] },
+const STATS = [
+  { target: 7, suffix: '', label: 'Live platforms shipped' },
+  { target: 1.8, suffix: 'L+', decimals: 1, label: 'Play Store installs' },
+  { target: 20, suffix: '+', label: 'Web, app & admin surfaces' },
+  { target: 3, suffix: '+ yrs', label: 'Building in production' },
 ];
 
-const TIMELINE = [
-  { title: 'Backend Development', desc: 'Designing secure, scalable, and high-performance backend applications using Node.js and Express.js, with secure data flows and robust microservices architecture.' },
-  { title: 'API Development', desc: 'Creating high-performance REST APIs and real-time communication modules using Socket.IO, integrated with secure JWT authentication and role-based access controls.' },
-  { title: 'Admin Panel Development', desc: 'Developing advanced custom admin panels, vendor portals, and dashboards featuring user tracking, lead management, analytics, and business automation utilities.' },
-  { title: 'Cloud Deployment', desc: 'Deploying and maintaining production applications on Linux (Ubuntu) servers and AWS EC2. Configuring Nginx reverse proxies, PM2 cluster modes, SSL certificates, Cloudflare CDN/security, and MongoDB Atlas databases.' },
-  { title: 'Business Automation', desc: 'Automating business workflows through the integration of WhatsApp API notifications, Firebase Cloud Messaging, SMS OTP services, Google Maps API, and email service handlers.' },
-  { title: 'SaaS Development', desc: 'Designing and architecting secure SaaS platforms, booking workflow management systems, and vendor-marketplace products for growing companies.' },
-  { title: 'System Architecture', desc: 'Designing scalable system architecture defining database schema relations, secure API policies, role-based controls, payment flows, and data security standards.' },
-  { title: 'Performance Optimization', desc: 'Optimizing database indexing, API query times, assets storage using CDN platforms, server clusters using PM2/Nginx, and system security to deliver smooth web performance.' },
+const PRINCIPLES = [
+  { icon: 'layers', title: 'Architecture first', desc: 'A good data model and clear boundaries save months later. I design before I build.' },
+  { icon: 'shield', title: 'Secure by default', desc: "Money, user data and contracts don't get second chances. Security is part of the design, not a final pass." },
+  { icon: 'activity', title: 'Built to operate', desc: "Shipping isn't the finish line. I build in logs, alerts and runbooks so the system stays healthy." },
+  { icon: 'message', title: 'Plain communication', desc: 'Clear trade-offs, honest timelines and written decisions that anyone on the team can follow.' },
+];
+
+const LEARNING = [
+  { icon: 'hexagon', title: 'Blockchain Technology', desc: 'Advanced Solidity patterns, DeFi protocols, smart contract security and auditing.' },
+  { icon: 'bot', title: 'Agentic AI', desc: 'LLM agents, tool calling and multi-step autonomous workflows.' },
 ];
 
 export default function About() {
-  useRevealAnimation();
-
   return (
     <>
-      {/* ══ PAGE HERO ════════════════════════════════════════ */}
       <section className="page-hero">
-        <div className="container">
-          <span className="section-tag">About Me</span>
-          <h1>Deepak Kumar<br />Full Stack Developer</h1>
-          <p style={{ maxWidth: 540, marginTop: 16 }}>
-            I am a passionate Full Stack Developer specializing in backend engineering, cloud deployment, and building
-            reliable production systems.
-          </p>
-        </div>
-      </section>
-
-      {/* ══ STORY ════════════════════════════════════════════ */}
-      <section className="about-story">
-        <div className="container">
-          <div className="grid-2">
-            <div className="reveal">
-              <span className="section-tag">My Journey</span>
-              <h2 className="section-title">Transforming complex business ideas into reliable digital products</h2>
-              <p style={{ marginBottom: 20 }}>
-                I am a passionate Full Stack Developer with strong expertise in backend development, cloud deployment,
-                and modern web technologies. I specialize in designing secure, scalable, and high-performance
-                applications that solve real business problems.
-              </p>
-              <p style={{ marginBottom: 20 }}>
-                Over the years, I have worked on SaaS platforms, Real Estate solutions, OTT streaming platforms,
-                E-commerce systems, Service Booking applications, and Admin Dashboards. My focus is not only on writing
-                clean code but also on building complete production-ready systems—from database architecture to
-                deployment and maintenance.
-              </p>
-              <p style={{ marginBottom: 20 }}>
-                Every project, regardless of size, gets focused attention, transparent communication, and a commitment
-                to quality delivery. I enjoy translating complex operational flows into simple, reliable, and
-                user-friendly software that creates real value.
-              </p>
-              <p>
-                Kamwale.tech represents my professional brand under which I build scalable software solutions. As a
-                developer, I aim to keep raising engineering standards, providing international clients with top-tier
-                technical development and cloud deployment services.
-              </p>
-              <div style={{ marginTop: 32 }}>
-                <Link to="/contact" className="btn btn-dark">Work With Me</Link>
-              </div>
-            </div>
-            <div className="why-visual reveal">
-              {JOURNEY_STATS.map((stat) => (
-                <div className="why-card" key={stat.label}>
-                  <h3><Counter target={stat.count} suffix={stat.suffix} /></h3>
-                  <p>{stat.label}</p>
-                </div>
+        <div className="container about-hero">
+          <div>
+            <span className="eyebrow reveal">About</span>
+            <h1 className="reveal">I build complete products, not just features.</h1>
+            <p className="lead reveal">
+              I'm Deepak Kumar, a Full Stack and Blockchain Developer at Kriti Digital Solutions. Over 3+ years I've
+              gone from building websites to owning entire platforms: the contracts, APIs, apps, admin panels and the
+              cloud infrastructure that runs them.
+            </p>
+            <p className="lead reveal">
+              My strength is the backend and the system as a whole: how data flows, where it can fail and how it
+              scales. I care about clean architecture, security and software that works in production.
+            </p>
+            <div className="hero-actions reveal">
+              <Link to="/contact" className="btn btn-primary">Work with me <Icon name="arrow-right" size={16} /></Link>
+              {SOCIALS.slice(0, 2).map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  <Icon name={s.icon} size={16} /> {s.label}
+                </a>
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ══ MISSION & VISION ═════════════════════════════════ */}
-      <section style={{ background: 'var(--bg-dark)', color: 'var(--white)', padding: '96px 0' }}>
-        <div className="container">
-          <div className="grid-2" style={{ gap: 64 }}>
-            <div className="reveal">
-              <span className="section-tag" style={{ color: 'var(--text-muted)' }}>My Mission</span>
-              <h2 style={{ color: 'var(--white)', marginBottom: 16 }}>Deliver technology that solves business problems</h2>
-              <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem' }}>
-                I build digital systems that combine backend excellence with clean frontend interfaces, ensuring
-                startups and businesses get secure, high-performance solutions that work.
-              </p>
+          <aside className="profile-card glass reveal">
+            <div className="profile-head">
+              <Logo size={56} className="profile-avatar" />
+              <div>
+                <strong>Deepak Kumar</strong>
+                <span className="status"><span className="status-dot" /> Open to select projects</span>
+              </div>
             </div>
-            <div className="reveal">
-              <span className="section-tag" style={{ color: 'var(--text-muted)' }}>My Vision</span>
-              <h2 style={{ color: 'var(--white)', marginBottom: 16 }}>To be a trusted technical scaling partner</h2>
-              <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem' }}>
-                I aim to be the technical anchor for clients, helping them design robust software architectures and
-                deploy stable, production-ready platforms that drive real-world outcomes.
-              </p>
+            <dl>
+              {FACTS.map((f) => (
+                <div key={f.k}>
+                  <dt>{f.k}</dt>
+                  <dd>{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container">
+          <div className="stats glass" data-stagger>
+            {STATS.map((st) => (
+              <div className="stat" key={st.label}>
+                <strong><Counter target={st.target} suffix={st.suffix} decimals={st.decimals} /></strong>
+                <span>{st.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Experience</span>
+              <h2>Where I've been building</h2>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ══ VALUES ═══════════════════════════════════════════ */}
-      <section className="about-values">
-        <div className="container">
-          <span className="section-tag">What Drives Me</span>
-          <h2 className="section-title">Core Working Values</h2>
-          <p className="section-desc">The principles that guide every project and every client interaction.</p>
-          <div className="values-grid">
-            {VALUES.map((v) => (
-              <div className="value-card reveal" key={v.title}>
-                <div className="value-icon">
-                  <img src={`https://cdn.jsdelivr.net/npm/lucide-static@0.344.0/icons/${v.icon}.svg`} alt={v.title} />
-                </div>
-                <h3>{v.title}</h3>
-                <p>{v.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ SKILLS SECTION ═══════════════════════════════════ */}
-      <section
-        className="skills-section"
-        style={{ background: 'var(--bg)', padding: '96px 0', borderBottom: '1px solid var(--border)' }}
-      >
-        <div className="container">
-          <span className="section-tag">Expertise</span>
-          <h2 className="section-title">Technical Skills</h2>
-          <p className="section-desc">
-            Categorized lists of programming languages, frameworks, databases, and DevOps tools I use daily.
-          </p>
-          <div className="grid-4" data-stagger style={{ marginTop: 48 }}>
-            {SKILL_GROUPS.map((group) => (
-              <div className="value-card reveal" key={group.title}>
-                <div className="value-icon">
-                  <img src={`https://cdn.jsdelivr.net/npm/lucide-static@0.344.0/icons/${group.icon}.svg`} alt={group.title} />
-                </div>
-                <h3 style={{ marginBottom: 16 }}>{group.title}</h3>
-                <div className="service-tags">
-                  {group.tags.map((tag) => (
-                    <span className="tag" key={tag}>{tag}</span>
-                  ))}
+          <div className="timeline">
+            {EXPERIENCE.map((e) => (
+              <div className="timeline-item reveal" key={e.role}>
+                <span className="timeline-when">{e.when}</span>
+                <div className="timeline-card glass">
+                  <h3>{e.role}</h3>
+                  <span className="timeline-org"><Icon name="briefcase" size={14} /> {e.org}</span>
+                  <p>{e.desc}</p>
+                  <ul>
+                    {e.points.map((p) => <li key={p}><Icon name="check" size={14} />{p}</li>)}
+                  </ul>
                 </div>
               </div>
             ))}
@@ -170,40 +142,62 @@ export default function About() {
         </div>
       </section>
 
-      {/* ══ EXPERIENCE TIMELINE ══════════════════════════════ */}
-      <section className="experience" style={{ background: 'var(--bg-soft)', padding: '96px 0' }}>
+      <section className="section">
         <div className="container">
-          <span className="section-tag">Timeline</span>
-          <h2 className="section-title">Professional Experience</h2>
-          <p className="section-desc">
-            A timeline of my hands-on work and development milestones in system design and automation.
-          </p>
-          <div className="timeline-container">
-            <div className="timeline-line" />
-            {TIMELINE.map((item) => (
-              <div className="timeline-item reveal" key={item.title}>
-                <div className="timeline-dot" />
-                <span>Expertise Pillar</span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Capabilities</span>
+              <h2>What I bring to a team</h2>
+              <p>Hands-on across the stack, with depth in backend systems and smart contracts.</p>
+            </div>
+          </div>
+          <SkillsGrid />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">How I think</span>
+              <h2>Engineering principles</h2>
+            </div>
+          </div>
+          <div className="included-grid" data-stagger>
+            {PRINCIPLES.map((p) => (
+              <div className="included" key={p.title}>
+                <span className="included-icon"><Icon name={p.icon} size={18} /></span>
+                <div>
+                  <h4>{p.title}</h4>
+                  <p>{p.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ══ CTA BANNER ═══════════════════════════════════════ */}
-      <section className="cta-banner">
+      <section className="section">
         <div className="container">
-          <span className="section-tag">Let's Talk</span>
-          <h2>Got a project in mind?</h2>
-          <p>I would be glad to hear about it. Reach out and let's discuss your requirements.</p>
-          <div className="btn-actions">
-            <Link to="/contact" className="btn btn-white">Contact Me</Link>
-            <Link to="/services" className="btn btn-outline">Services</Link>
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Currently learning</span>
+              <h2>What I'm going deeper on</h2>
+            </div>
+          </div>
+          <div className="learning-grid" data-stagger>
+            {LEARNING.map((l) => (
+              <div className="skill-card glass spot" key={l.title}>
+                <span className="skill-icon"><Icon name={l.icon} size={20} /></span>
+                <h3>{l.title}</h3>
+                <p>{l.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+
+      <CtaBanner />
     </>
   );
 }

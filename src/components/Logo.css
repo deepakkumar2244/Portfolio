@@ -1,0 +1,43 @@
+.portfolio-logo {
+  display: inline-grid;
+  flex: none;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.portfolio-logo > img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.portfolio-logo > .portfolio-logo__light,
+body[data-theme='light'] .portfolio-logo > .portfolio-logo__dark {
+  display: none;
+}
+
+body[data-theme='light'] .portfolio-logo > .portfolio-logo__light {
+  display: block;
+}
+
+
+/* The D is the first character, not a separate left-hand brand badge. */
+.brand.portfolio-wordmark {
+  --portfolio-wordmark-initial: clamp(21px, 1.9vw, 24px);
+  gap: 0.08em;
+  white-space: nowrap;
+}
+
+.brand.portfolio-wordmark > .brand-name {
+  align-self: flex-end;
+  /* Line-box space below the baseline should not pull the letters up. */
+  position: relative;
+  inset-block-start: 0.17em;
+}
+
+.portfolio-wordmark__initial {
+  align-self: center;
+  margin-inline-end: -0.04em;
+}
