@@ -14,11 +14,25 @@
 .particle-scene--ribbon .particle-scene__copy { justify-self: end; }
 .particle-scene__visual { min-width: 0; width: 100%; height: clamp(300px, 64vh, 580px); pointer-events: none; }
 .particle-scene--ribbon .particle-scene__visual { height: clamp(220px, 41vh, 365px); }
-.story-center .particle-reach { width: min(88vw, 79svh, 740px); aspect-ratio: 1; position: relative; }
-.story-center .curved-text { width: 100%; height: 100%; animation: none; display: block; }
-.story-center .curved-text text { font-size: 13px; letter-spacing: .045em; }
+.story-center .particle-reach {
+  width: min(100%, 1130px, 118svh);
+  display: grid;
+  justify-items: center;
+  gap: clamp(4px, 1.15vw, 14px);
+}
+.particle-reach p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(.875rem, 1.7vw, 1.1rem);
+  letter-spacing: .055em;
+  text-align: center;
+}
+.particle-reach__galaxy {
+  width: 100%;
+  aspect-ratio: 1.82;
+  pointer-events: none;
+}
 .particle-scene .story-text { max-width: 43ch; }
-.particle-reach-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .story-contact .story-mail { overflow-wrap: anywhere; }
 
 /* Native horizontal gallery keeps the original project previews without trapping vertical scroll. */
@@ -48,7 +62,6 @@
     height: clamp(175px, 36vh, 325px);
   }
   .particle-scene--ribbon .particle-scene__copy { grid-row: 1; justify-self: start; }
-  .story-center .curved-text text { font-size: 16px; }
   .story-work { --card-span: min(76vw, 410px); }
   .story .story-work-track { gap: 16px; }
 }

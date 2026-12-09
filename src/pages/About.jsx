@@ -2,40 +2,16 @@ import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import Logo from '../components/Logo';
 import CtaBanner from '../components/CtaBanner';
-import SkillsGrid from '../components/SkillsGrid';
 import Counter from '../components/Counter';
 import { SOCIALS } from '../data/profile';
+import { EXPERIENCE, TECH_STACK } from '../data/about';
+import './about-work.css';
 
 const FACTS = [
   { k: 'Role', v: 'Full Stack & Blockchain Developer' },
   { k: 'Company', v: 'Kriti Digital Solutions' },
   { k: 'Based in', v: 'Agra, India (IST)' },
   { k: 'Domains', v: 'FinTech · OTT · Commerce · PropTech' },
-];
-
-const EXPERIENCE = [
-  {
-    when: 'Now',
-    role: 'Full Stack & Blockchain Developer',
-    org: 'Kriti Digital Solutions',
-    desc: 'Own the architecture and delivery of client platforms end to end: smart contracts, Node.js backends, React web apps, admin panels and AWS deployments.',
-    points: [
-      'Built HorizonCapWorld: USDT investment platform with per-user forwarder contracts and an on-chain payout pool',
-      'Delivered OTT backends (MirchiOTT, Roccoplay, PlayOn, CatchAndWatch) for apps with 1.8L+ combined installs',
-      'Shipped Samagran (multi-vendor commerce + Pandit booking) and GharMB (real estate) with dedicated apps and admin panels',
-    ],
-  },
-  {
-    when: 'Before',
-    role: 'Independent Full Stack Developer',
-    org: 'Freelance',
-    desc: 'Built websites, admin panels and app backends for startups and small businesses across real estate, travel, energy and fintech.',
-    points: [
-      'Real estate portals and apps (MetroBrix, Tocken)',
-      'Business websites (EcoSun Energy, RideWaves)',
-      'Real-time features with Socket.IO, including chat and matching',
-    ],
-  },
 ];
 
 const STATS = [
@@ -66,13 +42,12 @@ export default function About() {
             <span className="eyebrow reveal">About</span>
             <h1 className="reveal">I build complete products, not just features.</h1>
             <p className="lead reveal">
-              I'm Deepak Kumar, a Full Stack and Blockchain Developer at Kriti Digital Solutions. Over 3+ years I've
-              gone from building websites to owning entire platforms: the contracts, APIs, apps, admin panels and the
-              cloud infrastructure that runs them.
+              I'm Deepak Kumar, a full-stack and blockchain developer based in Agra. I work as a Back End Developer at
+              Kriti Digital Solutions, building APIs, smart contracts and the web and cloud systems around them.
             </p>
             <p className="lead reveal">
-              My strength is the backend and the system as a whole: how data flows, where it can fail and how it
-              scales. I care about clean architecture, security and software that works in production.
+              My work spans FinTech and on-chain investment, OTT and multi-vendor commerce. I focus on how data flows,
+              where a system can fail, and what it takes to keep it running in production.
             </p>
             <div className="hero-actions reveal">
               <Link to="/contact" className="btn btn-primary">Work with me <Icon name="arrow-right" size={16} /></Link>
@@ -124,21 +99,31 @@ export default function About() {
               <h2>Where I've been building</h2>
             </div>
           </div>
-          <div className="timeline">
-            {EXPERIENCE.map((e) => (
-              <div className="timeline-item reveal" key={e.role}>
-                <span className="timeline-when">{e.when}</span>
-                <div className="timeline-card glass">
-                  <h3>{e.role}</h3>
-                  <span className="timeline-org"><Icon name="briefcase" size={14} /> {e.org}</span>
-                  <p>{e.desc}</p>
-                  <ul>
-                    {e.points.map((p) => <li key={p}><Icon name="check" size={14} />{p}</li>)}
+          <ol className="about-experience">
+            {EXPERIENCE.map(e => (
+              <li className="about-experience__row" key={e.role}>
+                <p className="about-experience__period">{e.period}</p>
+                <div>
+                  <div className="about-experience__title">
+                    <h3>{e.role}</h3>
+                    {e.current && <span className="chip about-experience__current">Current</span>}
+                  </div>
+                  <p className="about-experience__org">{e.org} · {e.type}</p>
+                  <p className="about-experience__meta">{e.location} · {e.arrangement}</p>
+                  <p className="about-experience__description">{e.description}</p>
+                  <ul className="chip-row" aria-label="Role skills">
+                    {e.tools.map(tool => <li className="chip" key={tool}>{tool}</li>)}
                   </ul>
+                  {e.projects && (
+                    <details className="about-experience__details">
+                      <summary>Selected projects</summary>
+                      <ul>{e.projects.map(project => <li key={project}>{project}</li>)}</ul>
+                    </details>
+                  )}
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -147,11 +132,20 @@ export default function About() {
           <div className="section-head">
             <div>
               <span className="eyebrow">Capabilities</span>
-              <h2>What I bring to a team</h2>
-              <p>Hands-on across the stack, with depth in backend systems and smart contracts.</p>
+              <h2>Tech stack</h2>
+              <p>The tools I use to build, ship and operate products.</p>
             </div>
           </div>
-          <SkillsGrid />
+          <dl className="about-stack">
+            {TECH_STACK.map(group => (
+              <div className="about-stack__row" key={group.label}>
+                <dt><Icon name={group.icon} size={16} />{group.label}</dt>
+                <dd><ul className="chip-row">
+                  {group.tools.map(tool => <li className="chip" key={tool}>{tool}</li>)}
+                </ul></dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

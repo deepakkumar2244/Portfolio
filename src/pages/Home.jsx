@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import CurvedText from '../components/story/CurvedText';
 import '../components/story/particle-story.css';
 import PortraitHero from '../components/story/PortraitHero';
 import WorkGallery from '../components/story/WorkGallery';
@@ -22,7 +21,7 @@ export default function Home() {
         <ParticleField />
       </Suspense>
 
-      <div className="story-opening" ref={openingRef} data-shape="sphere" data-particle-opacity="0">
+      <div className="story-opening" ref={openingRef} data-shape="galaxy" data-particle-opacity="0">
         <PortraitHero openingRef={openingRef} />
         <div className="story-opening-content">
           <section className="story-section story-hero">
@@ -47,10 +46,11 @@ export default function Home() {
       </div>
 
       {/* 03 — reach */}
-      <section className="story-section story-center" data-shape="sphere">
-        <div className="particle-reach" data-particle-anchor>
-          <p className="particle-reach-label">Shipping to lakhs of users. Working with teams worldwide.</p>
-          <CurvedText top="Shipping to lakhs of users" bottom="Working with teams worldwide" />
+      <section className="story-section story-center" data-shape="galaxy">
+        <div className="particle-reach">
+          <p>Shipping to lakhs of users</p>
+          <div className="particle-reach__galaxy" data-particle-anchor aria-hidden="true" />
+          <p>Working with teams worldwide</p>
         </div>
       </section>
 

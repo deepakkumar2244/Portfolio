@@ -3,6 +3,7 @@ import Icon from '../components/Icon';
 import ProjectCard from '../components/ProjectCard';
 import CtaBanner from '../components/CtaBanner';
 import { PROJECTS, PROJECT_FILTERS, EARLIER_WORK } from '../data/projects';
+import './about-work.css';
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('all');
@@ -41,7 +42,7 @@ export default function Portfolio() {
             })}
           </div>
 
-          <div className="project-grid">
+          <div className="project-grid project-grid--compact">
             {visible.map((p) => <ProjectCard project={p} key={p.id} />)}
           </div>
         </div>
