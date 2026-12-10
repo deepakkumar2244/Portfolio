@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Icon from '../components/Icon';
 import CtaBanner from '../components/CtaBanner';
 import WorkflowPipeline from '../components/WorkflowPipeline';
@@ -69,6 +70,17 @@ const INCLUDED = [
 ];
 
 export default function Services() {
+  useEffect(() => {
+    if (window.location.hash !== '#platform-architecture') return;
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById('platform-architecture');
+      if (!section) return;
+      if (window.__lenis) window.__lenis.scrollTo(section, { offset: -84, immediate: true, force: true });
+      else section.scrollIntoView({ behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <>
       <section className="page-hero">
@@ -112,15 +124,14 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section">
+      <section id="platform-architecture" className="section">
         <div className="container">
           <div className="section-head">
             <div>
               <span className="eyebrow">Under the hood</span>
               <h2>How my platforms are wired</h2>
               <p>
-                The reference architecture behind my OTT, commerce and FinTech products: stateless services behind an
-                edge layer, with caching, media on a CDN and on-chain logic where trust matters.
+                Explore how requests, payment events, video and on-chain deposits move through reference designs inspired by my OTT, commerce and FinTech work.
               </p>
             </div>
           </div>
