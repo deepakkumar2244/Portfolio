@@ -94,17 +94,37 @@ export async function portrait(n, url = '/story/portrait-map.png') {
   return out;
 }
 
-export function sphere(n) {
+/** A tilted disc with a central bulge, paired arms and irregular stellar clusters. */
+export function galaxy(n) {
   const out = new Float32Array(n * 3);
+  // Fixed seed keeps star placement stable across themes, rerenders and sessions.
+  let seed = 15333824;
+  const random = () => {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    return (seed >>> 0) / 4294967296;
+  };
+  const scatter = () => random() + random() + random() - 1.5;
   for (let i = 0; i < n; i++) {
-    const u = Math.random() * 2 - 1;
-    const t = Math.random() * Math.PI * 2;
-    const inside = Math.random() < 0.12;
-    const r = inside ? 2.55 * Math.cbrt(Math.random()) : 2.55 + gauss() * 0.03;
-    const s = Math.sqrt(1 - u * u);
-    out[i * 3] = Math.cos(t) * s * r;
-    out[i * 3 + 1] = u * r;
-    out[i * 3 + 2] = Math.sin(t) * s * r;
+    const layer = random();
+    const bulge = layer < .16;
+    const field = layer > .85;
+    const arm = random() < .5 ? 0 : 1;
+    const q = random();
+    let r = bulge ? Math.min(.75, .32 * Math.sqrt(-Math.log(1 - q)))
+      : field ? .24 + Math.sqrt(q) * 2.58 : .18 + Math.pow(q, .87) * 2.67;
+    const curl = 5.65 * Math.log(1 + r * 1.1);
+    const knot = Math.sin(r * 21 + arm * 2) * Math.sin(r * 9.3 + arm);
+    // Offset the broader dust band from the thin string of younger stars.
+    const lane = random() < .36 ? -.26 : .04;
+    const acrossArm = scatter() * (.13 + r * .09) * (1 + .56 * knot) + lane;
+    const a = bulge || field ? random() * Math.PI * 2 : curl + arm * Math.PI
+      + acrossArm + .11 * Math.sin(r * 5.5 + arm * 2.6);
+    r *= 1 + .025 * Math.sin(a * 3) + .018 * scatter();
+    out[i * 3] = Math.cos(a) * r;
+    out[i * 3 + 1] = Math.sin(a) * r;
+    out[i * 3 + 2] = scatter() * (bulge ? .35 : .075 + r * .065);
   }
   return out;
 }
@@ -208,5 +228,5 @@ export function torus(n) {
   return out;
 }
 
-export const SHAPES = { dust, sphere, taj, ribbon, torus };
+export const SHAPES = { dust, galaxy, taj, ribbon, torus };
 export const ASYNC_SHAPES = { portrait };

@@ -1,86 +1,52 @@
-import { useEffect, useRef, useState } from 'react';
+
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../../data/projects';
 
-/**
- * Pinned horizontal gallery: the section is as tall as the track is wide,
- * so vertical scrolling slides the project frames sideways.
- */
-export default function WorkGallery({ shape = 'ribbon', y = 0.5 }) {
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
+export default function WorkGallery() {
+  const track = useRef(null);
   const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return undefined;
-    let distance = 0;
-    let raf = 0;
-
-    const layout = () => {
-      distance = Math.max(0, track.scrollWidth - window.innerWidth);
-      section.style.height = `${distance + window.innerHeight * 1.15}px`;
-    };
-    const update = () => {
-      const top = section.getBoundingClientRect().top;
-      const p = distance ? Math.min(1, Math.max(0, -top / distance)) : 0;
-      track.style.transform = `translate3d(${-p * distance}px, 0, 0)`;
-      setActive(Math.min(PROJECTS.length - 1, Math.round(p * (PROJECTS.length - 1))));
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(update);
-    };
-
-    layout();
-    update();
-    const ro = new ResizeObserver(() => { layout(); update(); });
-    ro.observe(track);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
+  const count = PROJECTS.length;
+  const scrollToProject = (index) => {
+    const element = track.current;
+    const card = element?.children[index];
+    if (!card) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    element.scrollTo({ left: card.offsetLeft - element.firstElementChild.offsetLeft, behavior: reduce ? 'instant' : 'smooth' });
+  };
+  const syncProject = (event) => {
+    const element = event.currentTarget;
+    const start = element.firstElementChild.offsetLeft;
+    const at = element.scrollLeft;
+    let nearest = 0;
+    for (let i = 1; i < element.children.length; i++) {
+      if (Math.abs(element.children[i].offsetLeft - start - at) <
+          Math.abs(element.children[nearest].offsetLeft - start - at)) nearest = i;
+    }
+    setActive(at >= element.scrollWidth - element.clientWidth - 2 ? element.children.length - 1 : nearest);
+  };
 
   return (
-    <section className="story-work" ref={sectionRef} data-shape={shape} data-y={y}>
-      <div className="story-work-pin">
-        <div className="story-work-head">
-          <span className="story-label">Selected work</span>
-          <span className="story-label">
-            {String(active + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
-          </span>
+    <section id="selected-work" className="story-work" data-shape="ribbon" data-particle-opacity="0.15" aria-labelledby="selected-heading">
+      <div className="story-work-head">
+        <div>
+          <h2 id="selected-heading">Selected work</h2>
         </div>
-        <div className="story-work-track" ref={trackRef}>
-          {PROJECTS.map((p) => (
-            <a
-              key={p.id}
-              className="story-card"
-              href={p.links[0].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ '--frame': p.accent }}
-            >
-              <div className="story-card-frame">
-                <img src={p.cover} alt={`${p.name} website`} loading="lazy" />
-              </div>
-              <div className="story-card-meta">
-                <span>{p.name}</span>
-                <span>{p.kind}</span>
-              </div>
-            </a>
-          ))}
-          <div className="story-card-end">
-            <p>Seven platforms live in production, with lakhs of users between them.</p>
-            <Link to="/portfolio" className="story-link">Explore every project →</Link>
-          </div>
+        <div className="story-work-controls">
+          <button type="button" onClick={() => scrollToProject(active - 1)} disabled={active === 0} aria-label="Previous project">&larr;</button>
+          <span className="story-label" aria-live="polite">{String(active + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
+          <button type="button" onClick={() => scrollToProject(active + 1)} disabled={active === count - 1} aria-label="Next project">&rarr;</button>
         </div>
       </div>
+      <div className="story-work-track" ref={track} onScroll={syncProject}>
+        {PROJECTS.map(p => (
+          <a key={p.id} className="story-card" href={p.links[0].href} target="_blank" rel="noopener noreferrer" style={{ '--frame': p.accent }}>
+            <div className="story-card-frame"><img src={p.cover} alt={p.name + ' website'} loading="lazy" /></div>
+            <div className="story-card-meta"><span>{p.name}</span><span>{p.kind}</span></div>
+          </a>
+        ))}
+      </div>
+      <Link to="/portfolio" className="story-work-all tech-inline-link">Explore all projects &rarr;</Link>
     </section>
   );
 }

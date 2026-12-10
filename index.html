@@ -15,6 +15,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
   <body data-theme="dark">
+    <script>
+      try {
+        if (localStorage.getItem('dk-theme') === 'light') {
+          document.body.dataset.theme = 'light';
+          document.getElementById('portfolio-favicon').href = '%BASE_URL%brand/logo-black.png';
+        }
+      } catch {
+        // Storage may be unavailable. The default dark theme still works.
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
