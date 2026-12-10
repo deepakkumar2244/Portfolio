@@ -829,32 +829,6 @@ a.earlier-row:hover svg { color: var(--accent); transform: translate(2px, -2px);
 .pipeline-cols ul { display: grid; gap: 6px; margin-top: 10px; }
 .pipeline-cols .chip-row { margin-top: 10px; }
 
-/* ── Architecture flow ────────────────────────────────── */
-.arch { padding: 24px; }
-.arch-scroll { overflow-x: auto; }
-.arch-svg { width: 100%; min-width: 760px; height: auto; }
-.arch-col { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; fill: var(--faint); }
-.arch-edge { fill: none; stroke: url(#archStroke); stroke-width: 1.4; stroke-dasharray: 4 6; animation: dash 1.6s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -20; } }
-.arch-node rect { fill: var(--bg); stroke: var(--glass-border); stroke-width: 1; transition: stroke 0.3s ease; }
-.arch-node:hover rect { stroke: var(--accent); }
-.arch-title { font-family: var(--font); font-size: 14px; font-weight: 600; fill: var(--text); }
-.arch-sub { font-family: var(--mono); font-size: 10.5px; fill: var(--faint); }
-.arch-led { fill: var(--accent); }
-.arch-node.tone-edge rect { stroke: color-mix(in srgb, var(--accent-2) 55%, transparent); }
-.arch-node.tone-edge .arch-led { fill: var(--accent-2); }
-.arch-node.tone-core .arch-led { fill: var(--accent); }
-.arch-node.tone-data .arch-led { fill: var(--ok); }
-.arch-node.tone-chain .arch-led { fill: #f0b90b; }
-.arch-node.tone-chain rect { stroke: rgba(240, 185, 11, 0.45); }
-.arch-node.tone-client .arch-led { fill: var(--muted); }
-.arch-led { animation: led 2.4s ease-in-out infinite; }
-@keyframes led { 50% { opacity: 0.35; } }
-.arch-packet { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
-.arch-packet-data { fill: var(--ok); filter: drop-shadow(0 0 4px var(--ok)); }
-.arch-packet-chain { fill: #f0b90b; filter: drop-shadow(0 0 4px #f0b90b); }
-.arch-packet-edge { fill: var(--accent-2); filter: drop-shadow(0 0 4px var(--accent-2)); }
-
 /* ── Skills / services / cards ────────────────────────── */
 .skills-grid, .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .learning-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -1031,7 +1005,7 @@ a.earlier-row:hover svg { color: var(--accent); transform: translate(2px, -2px);
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .reveal { opacity: 1; transform: none; }
-  .arch-packet, .pipeline-packet { display: none; }
+  .pipeline-packet { display: none; }
   .reveal { filter: none; }
 }
 
