@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import '../components/story/particle-story.css';
 import PortraitHero from '../components/story/PortraitHero';
+import NorthlineMigration from './NorthlineMigration';
 import WorkGallery from '../components/story/WorkGallery';
 import { SOCIALS } from '../data/profile';
 
@@ -12,7 +13,23 @@ export default function Home() {
 
   useEffect(() => {
     document.body.classList.add('is-story');
-    return () => document.body.classList.remove('is-story');
+    const hash = window.location.hash;
+    const sectionId = hash === '#ai-automation' ? 'ai-automation' : 'northline-migration';
+    const jump = ['#center-face', '#ai-automation', '#northline-migration'].includes(hash)
+      ? requestAnimationFrame(() => {
+          const target = document.getElementById(sectionId);
+          if (!target) return;
+          // Chapter anchor lives after the sticky viewport in the scroll track.
+          const stage = sectionId === 'ai-automation' ? document.querySelector('.migration__stage') : null;
+          const top = window.scrollY + target.getBoundingClientRect().top - (stage?.offsetHeight ?? 0);
+          if (window.__lenis) window.__lenis.scrollTo(top, { immediate: true, force: true });
+          else window.scrollTo({ top, behavior: 'instant' });
+        })
+      : 0;
+    return () => {
+      cancelAnimationFrame(jump);
+      document.body.classList.remove('is-story');
+    };
   }, []);
 
   return (
@@ -21,7 +38,7 @@ export default function Home() {
         <ParticleField />
       </Suspense>
 
-      <div className="story-opening" ref={openingRef} data-shape="galaxy" data-particle-opacity="0">
+      <div className="story-opening story-opening--avatar" ref={openingRef} data-shape="dust" data-particle-opacity="0">
         <PortraitHero openingRef={openingRef} />
         <div className="story-opening-content">
           <section className="story-section story-hero">
@@ -32,64 +49,18 @@ export default function Home() {
             <span className="story-scroll">Scroll to explore</span>
           </section>
 
-          <section className="story-section story-intro">
-            <div className="story-intro-copy">
-              <h2>I design and ship complete products.</h2>
-              <p className="story-text">
-                Smart contracts, backend systems, web and Android apps, admin panels and the cloud they run on.
-                A technical partner for founders, agencies and product teams.
-              </p>
-              <Link className="story-intro-link" to="/portfolio">View work <span aria-hidden="true">→</span></Link>
-            </div>
-          </section>
         </div>
       </div>
 
       {/* 03 — reach */}
-      <section className="story-section story-center" data-shape="galaxy">
-        <div className="particle-reach">
-          <p>Shipping to lakhs of users</p>
-          <div className="particle-reach__galaxy" data-particle-anchor aria-hidden="true" />
-          <p>Working with teams worldwide</p>
-        </div>
-      </section>
+      <NorthlineMigration />
 
       {/* 04 — location */}
-      <section className="story-section particle-scene" data-shape="taj">
-        <div className="particle-scene__copy reveal">
-          <span className="story-label">Based in</span>
-          <p className="story-big">Agra, India</p>
-          <p className="story-text">Home of the Taj Mahal, and of the code behind seven live platforms.</p>
-        </div>
-        <div className="particle-scene__visual" data-particle-anchor aria-hidden="true" />
-      </section>
-
       {/* 05 — approach */}
-      <section className="story-section particle-scene particle-scene--ribbon" data-shape="ribbon">
-        <div className="particle-scene__visual" data-particle-anchor aria-hidden="true" />
-        <p className="story-text particle-scene__copy reveal">
-          I don't just write code that's handed to me. I own the system: the data model, the contracts, the APIs,
-          the deployment, and the details that make a product feel fast and trustworthy.
-        </p>
-      </section>
-
       {/* 06 — work (pinned horizontal) */}
       <WorkGallery />
 
       {/* 07 — more */}
-      <section className="story-section particle-scene" data-shape="torus">
-        <div className="particle-scene__copy reveal">
-          <p className="story-big">And more on the way.</p>
-          <p className="story-text">FinTech, OTT, commerce, real estate. Always building the next one.</p>
-          <div className="story-links">
-            <Link to="/portfolio" className="story-link">All work →</Link>
-            <Link to="/services" className="story-link">How I work →</Link>
-            <Link to="/about" className="story-link">About me →</Link>
-          </div>
-        </div>
-        <div className="particle-scene__visual" data-particle-anchor aria-hidden="true" />
-      </section>
-
       {/* 08 — contact */}
       <section className="story-section story-contact" data-shape="dust" data-particle-opacity="0.28">
         <div className="reveal">

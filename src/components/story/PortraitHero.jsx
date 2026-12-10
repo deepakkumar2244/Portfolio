@@ -268,7 +268,8 @@ export default function PortraitHero({ openingRef }) {
 
       const { top, bottom } = opening.getBoundingClientRect();
       const start = Math.max(0, top + window.scrollY);
-      const travel = Math.max(1, bottom + window.scrollY - stage.offsetHeight - start);
+      const stickyTravel = bottom + window.scrollY - stage.offsetHeight - start;
+      const travel = Math.max(1, stickyTravel > 1 ? stickyTravel : stage.offsetHeight);
       const progress = Math.max(0, Math.min(1, (window.scrollY - start) / (travel * 0.9)));
       if (progress === lastProgress) return;
 

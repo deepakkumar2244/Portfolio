@@ -27,7 +27,7 @@ export default function WorkGallery() {
   };
 
   return (
-    <section className="story-work" data-shape="ribbon" data-particle-opacity="0.15" aria-labelledby="selected-heading">
+    <section id="selected-work" className="story-work" data-shape="ribbon" data-particle-opacity="0.15" aria-labelledby="selected-heading">
       <div className="story-work-head">
         <div>
           <h2 id="selected-heading">Selected work</h2>

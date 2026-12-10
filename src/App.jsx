@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import SmoothScroll from './components/SmoothScroll';
 import Home from './pages/Home';
@@ -12,6 +12,7 @@ export default function App() {
     <BrowserRouter>
       <SmoothScroll />
       <Routes>
+        <Route path="/northline-migration" element={<Navigate to="/#northline-migration" replace />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/portfolio" element={<Portfolio />} />
