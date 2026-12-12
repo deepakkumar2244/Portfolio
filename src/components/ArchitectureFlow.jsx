@@ -37,23 +37,36 @@ function mobileTrack(a, b, out, input, index) {
     'V' + (endY - 6) + 'L' + (rail + 6) + ' ' + endY + 'H' + b.x;
 }
 
+function ArchitectureNodeFrame({ width }) {
+  const top = 'M0 10L7 4H72l5-3H' + (width - 6) + 'L' + width + ' 7';
+  const right = 'V46l-6 6H' + (width * .67) + 'l-5 2H6L0 48Z';
+  return (
+    <g aria-hidden="true">
+      <path className="circuit-board__chip" d={top + right} />
+      <path className="circuit-board__chip-inlay" d={'M3 11l6-5h64l5-3h' + (width - 87) + 'l6 6v36l-4 5'} />
+      <path className="circuit-board__chip-trim" d={'M8 4h17l4-3h17l-5 3ZM' + (width * .67) + ' 52h' + (width * .33 - 6) + 'l-2 2h-' + (width * .33 - 4) + 'Z'} />
+      <path className="circuit-board__chip-hatch" d={'M' + (width - 27) + ' 9l4-4m1 4 4-4m1 4 4-4'} />
+    </g>
+  );
+}
+
 function Board({ view, mobile = false }) {
-  const width = mobile ? 220 : 192;
-  const mobileHeight = 18 + 28 * view.stages.length + 65 * view.nodes.length;
+  const width = mobile ? 222 : 192;
+  const mobileHeight = 12 + 25 * view.stages.length + 59 * view.nodes.length;
   const nodes = view.stages.flatMap((_, stage) => {
     const group = view.nodes.filter(n => n.stage === stage);
     const priorNodes = view.nodes.filter(n => n.stage < stage).length;
     return group.map((n, index) => {
-      const mobileTop = 14 + (stage + 1) * 28 + (priorNodes + index) * 65;
+      const mobileTop = 10 + (stage + 1) * 25 + (priorNodes + index) * 59;
       const x = 24 + stage * (836 / (view.stages.length - 1));
       const y = 145 - (group.length - 1) * 47 + index * 94;
-      return { ...n, x: mobile ? 103 : x, y: mobile ? mobileTop : y };
+      return { ...n, x: mobile ? 94 : x, y: mobile ? mobileTop : y };
     });
   });
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   return (
     <svg className={'circuit-board__map ' + (mobile ? 'circuit-board__map--mobile' : 'circuit-board__map--desktop')}
-      viewBox={mobile ? '0 0 340 ' + mobileHeight : '0 0 1080 331'} aria-hidden="true">
+      viewBox={mobile ? '8 0 315 ' + mobileHeight : '0 0 1080 331'} aria-hidden="true">
       {view.stages.map((stage, i) => {
         const first = nodes.find(n => n.stage === i);
         return (
@@ -84,7 +97,7 @@ function Board({ view, mobile = false }) {
       {nodes.map(n => (
         <g key={n.id} className={'circuit-board__node tone-' + (n.id === 'edge' || n.id === 'queue' ? 'mint' : 'cyan')}
           transform={'translate(' + n.x + ' ' + n.y + ')'}>
-          <rect className="circuit-board__chip" width={width} height={H} rx="12" />
+          <ArchitectureNodeFrame width={width} />
           <rect className="circuit-board__glyph-frame" x="11" y="12" width="31" height="31" rx="8" />
           <path className="circuit-board__glyph" d={ICONS[n.glyph]} transform="translate(18.5 19.5) scale(.8)" />
           <text x="53" y="24" className="circuit-board__name">{n.title}</text>

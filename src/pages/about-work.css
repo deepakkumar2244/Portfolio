@@ -99,3 +99,19 @@
   .about-experience__row, .about-stack__row { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .about-experience__row { padding: 15px 0; }
 }
+
+
+/* Border belongs to the outer project card; the preview stays rectangular. */
+.work-card.work-card--console {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: var(--work-card-cut);
+  border: none;
+  border-radius: 0;
+  padding: 23px 18px 23px;
+  background: linear-gradient(155deg, var(--spot), transparent 57%), var(--glass-strong);
+}
+.work-card--console .work-card__cover { aspect-ratio: 2.05; border: 0; border-radius: 6px; clip-path: none; }
+.work-card--console .work-card__body { padding: 11px 1px 4px; }
+

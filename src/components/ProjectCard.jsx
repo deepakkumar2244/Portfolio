@@ -3,6 +3,9 @@ import Icon from './Icon';
 
 import { PAGE_PREVIEWS } from '../data/pagePreviews';
 
+import WorkCardFrame from './WorkCardFrame';
+import { CARD_FRAME_STYLE } from './workCardOutlineGeometry';
+
 function WorkPreview({ project }) {
   const coverRef = useRef(null);
   const [paused, setPaused] = useState(false);
@@ -50,7 +53,8 @@ function WorkPreview({ project }) {
 
 export default function ProjectCard({ project }) {
   return (
-    <article className="work-card reveal">
+    <article className="work-card work-card--console reveal" style={CARD_FRAME_STYLE}>
+      <WorkCardFrame />
       <WorkPreview project={project} />
       <div className="work-card__body">
         <header className="work-card__header">
@@ -70,7 +74,7 @@ export default function ProjectCard({ project }) {
             <p className="work-card__meta">{project.metrics.map(m => m.value + ' ' + m.label.toLowerCase()).join(' · ')}</p>
           )}
           <p className="work-card__meta">{project.platforms.join(' · ')}</p>
-          <p className="work-card__meta">{project.stack.join(' · ')}</p>
+          {project.stack.length > 0 && <p className="work-card__meta">{project.stack.join(' · ')}</p>}
         </details>
         <div className="work-card__links">
           {project.links.map(l => (

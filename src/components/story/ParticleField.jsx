@@ -6,6 +6,7 @@ import { SHAPES } from './shapes';
 const vertexShader = `
   uniform float uMix, uTime, uSize, uPixelRatio, uMotion;
   uniform vec3 uFromOffset, uToOffset;
+  uniform vec2 uFromSpread, uToSpread;
   uniform float uFromScale, uToScale, uFromGalaxy, uToGalaxy;
   uniform mat3 uRotation;
   attribute vec3 aFrom, aTo;
@@ -28,7 +29,7 @@ const vertexShader = `
     float t = raw * raw * (3.0 - 2.0 * raw);
     vec3 from = uFromGalaxy > .5 ? orbit(aFrom) : aFrom;
     vec3 to = uToGalaxy > .5 ? orbit(aTo) : aTo;
-    vec3 p = uRotation * mix(from * uFromScale, to * uToScale, t);
+    vec3 p = uRotation * mix(from * uFromScale * vec3(uFromSpread, 1.0), to * uToScale * vec3(uToSpread, 1.0), t);
     vGalaxy = mix(uFromGalaxy, uToGalaxy, t);
     vCore = 1.0 - smoothstep(.035, 1.35, mix(length(aFrom.xy), length(aTo.xy), t));
     float transit = sin(t * 3.14159265) * uMotion;
@@ -124,6 +125,7 @@ export default function ParticleField() {
       uFromGalaxy: { value: 0 }, uToGalaxy: { value: 0 },
       uLight: { value: 0 }, uGalaxyOuter: { value: new THREE.Color() },
       uGalaxyMid: { value: new THREE.Color() }, uGalaxyCore: { value: new THREE.Color() },
+      uFromSpread: { value: new THREE.Vector2(1, 1) }, uToSpread: { value: new THREE.Vector2(1, 1) },
       uClip: { value: new THREE.Vector4() }, uRotation: { value: new THREE.Matrix3() },
       uColor: { value: new THREE.Color() }, uOpacity: { value: 0 },
     };
@@ -177,6 +179,8 @@ export default function ParticleField() {
       uniforms.uMix.value = mix;
       uniforms.uFromScale.value = a.scale;
       uniforms.uToScale.value = b.scale;
+      uniforms.uFromSpread.value.set(a.spreadX, a.spreadY);
+      uniforms.uToSpread.value.set(b.spreadX, b.spreadY);
       uniforms.uFromGalaxy.value = Number(a.name === 'galaxy');
       uniforms.uToGalaxy.value = Number(b.name === 'galaxy');
       const lerp = THREE.MathUtils.lerp;
@@ -228,8 +232,9 @@ export default function ParticleField() {
       stops = sections.map(el => {
         const rect = el.getBoundingClientRect();
         const anchor = el.querySelector('[data-particle-anchor]')?.getBoundingClientRect();
-        const w = anchor?.width || width * .75;
-        const h = anchor?.height || height * .7;
+        const wide = el.hasAttribute('data-particle-wide');
+        const w = wide ? width * .98 : anchor?.width || width * .75;
+        const h = wide ? Math.min(height * .88, rect.height * 1.43) : anchor?.height || height * .7;
         const cx = anchor ? anchor.left + w / 2 : width / 2;
         const cy = (anchor ? anchor.top + h / 2 : rect.top + Math.min(rect.height, height) / 2) + window.scrollY;
         const name = el.dataset.shape;
@@ -237,7 +242,9 @@ export default function ParticleField() {
         const scale = name === 'galaxy'
           ? Math.min(w * unit / 6.2, h * unit / 3.8) * .91
           : Math.min(w * unit / shape.size.x, h * unit / shape.size.y) * .84;
-        return { name, shape, y: cy - height * .52, cx, cy, w, h, scale, opacity: Number(el.dataset.particleOpacity ?? '1') };
+        const spreadX = wide ? w * unit / (shape.size.x * scale) * 1.08 : 1;
+        const spreadY = wide ? h * unit / (shape.size.y * scale) * .88 : 1;
+        return { name, shape, y: cy - height * .52, cx, cy, w, h, scale, spreadX, spreadY, opacity: Number(el.dataset.particleOpacity ?? '1') };
       });
       pair = -1;
       queue();

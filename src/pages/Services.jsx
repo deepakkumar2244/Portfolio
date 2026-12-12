@@ -3,6 +3,7 @@ import Icon from '../components/Icon';
 import CtaBanner from '../components/CtaBanner';
 import WorkflowPipeline from '../components/WorkflowPipeline';
 import ArchitectureFlow from '../components/ArchitectureFlow';
+import './services-console.css';
 
 const SERVICES = [
   {
@@ -69,11 +70,23 @@ const INCLUDED = [
   { icon: 'users', title: 'Clear communication', desc: 'Regular demos and written updates, with no disappearing between milestones.' },
 ];
 
+function EngagementFrame() {
+  return (
+    <svg className="engage-console-outline" viewBox="0 0 360 245" preserveAspectRatio="none" aria-hidden="true">
+      <path className="engage-console-outline__line" d="M1 9l9-8h340l9 8v223l-9 9H173l-7-7h-47l-12 10H10l-9-9Z" />
+      <path className="engage-console-outline__rail" d="M9 1h105l-12 6H9l-8 7V9ZM165 234h120l9 7H173ZM1 51l4 6v47l-4-6ZM359 133l-5 6v47l5-7Z" />
+      <path className="engage-console-outline__hatch" d="M124 239l6-5m2 5 6-5m2 5 6-5m2 5 6-5m2 5 6-5" />
+      <path className="engage-console-outline__marks" d="M327 12h2m4 0h2m4 0h2m4 0h2" />
+    </svg>
+  );
+}
+
 export default function Services() {
   useEffect(() => {
-    if (window.location.hash !== '#platform-architecture') return;
+    const anchor = window.location.hash.slice(1);
+    if (!['platform-architecture', 'service-offerings', 'delivery-workflow', 'engagement-models'].includes(anchor)) return;
     const frame = requestAnimationFrame(() => {
-      const section = document.getElementById('platform-architecture');
+      const section = document.getElementById(anchor);
       if (!section) return;
       if (window.__lenis) window.__lenis.scrollTo(section, { offset: -84, immediate: true, force: true });
       else section.scrollIntoView({ behavior: 'instant' });
@@ -82,7 +95,7 @@ export default function Services() {
   }, []);
 
   return (
-    <>
+    <div className="services-page">
       <section className="page-hero">
         <div className="container">
           <span className="eyebrow reveal">Services</span>
@@ -94,28 +107,31 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section section-tight">
+      <section className="section section-tight" id="service-offerings">
         <div className="container">
           <div className="service-grid" data-stagger>
-            {SERVICES.map((s) => (
-              <div className="service-card glass spot" key={s.title}>
-                <span className="skill-icon"><Icon name={s.icon} size={20} /></span>
+            {SERVICES.map((s, index) => (
+              <article className="service-card glass service-console" key={s.title}>
+                <div className="service-console__head">
+                  <span className="skill-icon"><Icon name={s.icon} size={20} /></span>
+                  <span className="service-console__channel" aria-hidden="true">/ 0{index + 1}</span>
+                </div>
                 <h3>{s.title}</h3>
                 <p>{s.desc}</p>
                 <div className="chip-row">{s.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="delivery-workflow">
         <div className="container">
           <div className="section-head center">
             <div>
               <span className="eyebrow">How I work</span>
               <h2>From idea to production, in six stages</h2>
-              <p>The delivery pipeline I run on every platform. Hover to pause, or click a stage.</p>
+              <p>Select a stage to see what I deliver and which tools I use.</p>
             </div>
           </div>
           <div className="reveal">
@@ -141,7 +157,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section">
+      <section id="engagement-models" className="section">
         <div className="container">
           <div className="section-head center">
             <div>
@@ -152,14 +168,15 @@ export default function Services() {
           </div>
           <div className="engage-grid" data-stagger>
             {ENGAGEMENTS.map((e) => (
-              <div className={`engage-card glass${e.highlight ? ' is-highlight' : ''}`} key={e.title}>
+              <article className={`engage-card glass engage-card--console${e.highlight ? ' is-highlight' : ''}`} key={e.title}>
+                <EngagementFrame />
                 {e.highlight && <span className="engage-badge">Most common</span>}
                 <h3>{e.title}</h3>
                 <p>{e.desc}</p>
                 <ul>
                   {e.points.map((p) => <li key={p}><Icon name="check" size={15} />{p}</li>)}
                 </ul>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -188,6 +205,6 @@ export default function Services() {
       </section>
 
       <CtaBanner />
-    </>
+    </div>
   );
 }
