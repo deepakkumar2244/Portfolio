@@ -14,14 +14,14 @@ export default function Home() {
   useEffect(() => {
     document.body.classList.add('is-story');
     const hash = window.location.hash;
-    const sectionId = hash === '#ai-automation' ? 'ai-automation' : 'northline-migration';
-    const jump = ['#center-face', '#ai-automation', '#northline-migration'].includes(hash)
+    const sectionId = hash === '#selected-work' ? 'selected-work' : hash === '#ai-automation' ? 'ai-automation' : 'northline-migration';
+    const jump = ['#center-face', '#ai-automation', '#northline-migration', '#selected-work'].includes(hash)
       ? requestAnimationFrame(() => {
           const target = document.getElementById(sectionId);
           if (!target) return;
           // Chapter anchor lives after the sticky viewport in the scroll track.
           const stage = sectionId === 'ai-automation' ? document.querySelector('.migration__stage') : null;
-          const top = window.scrollY + target.getBoundingClientRect().top - (stage?.offsetHeight ?? 0);
+          const top = window.scrollY + target.getBoundingClientRect().top - (stage?.offsetHeight ?? 0) - (sectionId === 'selected-work' ? 86 : 0);
           if (window.__lenis) window.__lenis.scrollTo(top, { immediate: true, force: true });
           else window.scrollTo({ top, behavior: 'instant' });
         })
@@ -62,7 +62,7 @@ export default function Home() {
 
       {/* 07 — more */}
       {/* 08 — contact */}
-      <section className="story-section story-contact" data-shape="dust" data-particle-opacity="0.28">
+      <section className="story-section story-contact" data-particle-wide data-shape="dust" data-particle-opacity="0.28">
         <div className="reveal">
           <span className="story-label">Get in touch</span>
           <a href="mailto:kumar041232@gmail.com" className="story-mail">kumar041232@gmail.com</a>

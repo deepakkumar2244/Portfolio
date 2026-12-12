@@ -140,7 +140,7 @@ export default function NorthlineMigration() {
     if(!work)return;
     event.preventDefault();
     event.stopPropagation();
-    const top=work.getBoundingClientRect().top+scrollY;
+    const top=work.getBoundingClientRect().top+scrollY-86;
     if(window.__lenis)window.__lenis.scrollTo(top,{immediate:true,force:true});
     else window.scrollTo({top,behavior:'instant'});
   };

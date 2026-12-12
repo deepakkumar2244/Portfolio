@@ -108,3 +108,12 @@
 .circuit-board__connections summary { color: var(--text); width: fit-content; cursor: pointer; }
 .circuit-board__connections ul { list-style: disc; padding: 6px 0 0 22px; }
 @media (max-width: 635px) { .circuit-board__notes { grid-template-columns: 1fr; } }
+
+/* Reference-inspired bevels, keeping connection ports at the original coordinates. */
+.circuit-board__node { --chip-edge: var(--accent); }
+.circuit-board__node.tone-mint { --chip-edge: var(--accent-2); }
+.circuit-board__node .circuit-board__chip { stroke: var(--chip-edge); stroke-opacity: .58; stroke-width: 1.05; }
+.circuit-board__chip-inlay, .circuit-board__chip-hatch { stroke: var(--chip-edge); fill: none; opacity: .34; stroke-width: .65; }
+.circuit-board__chip-hatch { opacity: .6; stroke-width: .9; }
+.circuit-board__chip-trim { fill: var(--chip-edge); opacity: .62; }
+.circuit-board__notes > div { border-radius: 0; border-color: color-mix(in srgb, var(--accent) 24%, var(--glass-border)); clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }

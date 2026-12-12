@@ -1,0 +1,52 @@
+
+/* Selected Work: document scroll drives the pinned rail; short/reduced-motion viewports stay native. */
+.story .story-work { padding: 0; scroll-margin-top: 86px; }
+.story-work-stage {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(22px, 4vh, 44px) var(--pad) clamp(20px, 4vh, 40px);
+}
+.story-work[data-scroll-linked] .story-work-stage { position: sticky; top: 86px; }
+.story-work[data-scroll-linked]::after { content: ''; display: block; height: var(--work-run, 0px); }
+.story .story-work[data-scroll-linked] .story-work-track { scroll-snap-type: none; }
+.story-work-dna {
+  position: absolute;
+  z-index: -1;
+  inset: 1% 0 0;
+  width: 100%;
+  height: 100%;
+  opacity: .54;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
+}
+.story-work .story-card-frame {
+  aspect-ratio: 530 / 322;
+  border-radius: 0;
+  clip-path: var(--work-card-cut);
+  --card-frame-color: #d0d0d0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 65%, color-mix(in srgb, var(--card-frame-color) 9%, transparent), transparent 72%), color-mix(in srgb, var(--bg) 43%, transparent);
+  backdrop-filter: blur(4px) saturate(1.15);
+  -webkit-backdrop-filter: blur(4px) saturate(1.15);
+  box-shadow: none;
+}
+.story-work .story-card-ambient { opacity: .09; }
+.story-work .story-card-viewport {
+  position: absolute;
+  aspect-ratio: auto;
+  overflow: hidden;
+  inset: 7% 4.1% 7% 4.1%;
+  border-radius: 5px;
+  box-shadow: none;
+}
+.story-work .story-work-all { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 20px; }
+.story-work-hint { color: var(--muted); font: .7rem var(--mono); display: none; }
+.story-work[data-scroll-linked] .story-work-hint { display: inline; }
+@media (max-width: 600px) {
+  .story-work-controls { gap: 7px; }
+  .story-work .story-card-meta { gap: 7px; }
+  .story-work-dna { opacity: .45; }
+}
+
+body[data-theme='light'] .story-work .story-card-frame { --card-frame-color: #919191; }
